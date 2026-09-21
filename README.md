@@ -16,11 +16,13 @@ app_port: 3000
 一个现代化的导航网站项目，提供简洁美观的导航界面和强大的后台管理系统,快速访问常用网站和工具,代码来源于[eooce](https://github.com/eooce),在此基础上将SQLite改为MYSQL持久化并以vercel部署网站
 
 ## 🛠️ 技术栈
+
 - Vue 3 + Node.js +MYSQL 前后端分离架构
 
 ## ✨ 主要功能
 
 ### 前端功能
+
 - 🏠 **首页导航**：美观的卡片式导航界面
 - 🔍 **聚合搜索**：支持 Google、百度、Bing、GitHub、站内搜索
 - 📱 **响应式设计**：完美适配桌面端和移动端
@@ -29,6 +31,7 @@ app_port: 3000
 - 📢 **广告位**：支持左右两侧广告位展示
 
 ### 后台管理功能
+
 - 👤 **用户管理**：管理员登录、用户信息管理
 - 📋 **栏目管理**：主菜单和子菜单的增删改查
 - 🃏 **卡片管理**：导航卡片的增删改查
@@ -37,6 +40,7 @@ app_port: 3000
 - 📊 **数据统计**：登录时间、IP等统计信息
 
 ### 技术特性
+
 - 🔐 **JWT认证**：安全的用户认证机制
 - 🗄️ **SQLite数据库**：轻量级数据库，无需额外配置
 - 📤 **文件上传**：支持图片上传功能
@@ -109,18 +113,17 @@ nav-item-vercel
 ## ⚙️ 环境变量及配置说明
 
 ### 环境变量
-|     变量名     |           变量值            | 非空  |
-| :------------: | :-------------------------: | :---: |
-|      PORT      | 服务器端口号（默认: 3000）  | FALSE |
+
+| 变量名 | 变量值 | 非空 |
+| :---: | :---: | :---: |
+| PORT | 服务器端口号（默认: 3000） | FALSE |
 | ADMIN_USERNAME | 管理员用户名（默认: admin） | FALSE |
-| ADMIN_PASSWORD | 管理员密码（默认: 123456）  | FALSE |
-|   JWT_SECRET   |          令牌密钥           | FALSE |
-|   MYSQL_HOST   |        MYSQL主机地址        | TRUE  |
-|   MYSQL_USER   |         MYSQL用户名         | TRUE  |
-| MYSQL_PASSWORD |         数据库密码          | TRUE  |
-| MYSQL_DATABASE |          数据库名           | TRUE  |
-
-
+| ADMIN_PASSWORD | 管理员密码（默认: 123456） | FALSE |
+| JWT_SECRET | 令牌密钥 | FALSE |
+| MYSQL_HOST | MYSQL主机地址 | TRUE |
+| MYSQL_USER | MYSQL用户名 | TRUE |
+| MYSQL_PASSWORD | 数据库密码 | TRUE |
+| MYSQL_DATABASE | 数据库名 | TRUE |
 
 ## 🚀 部署指南
 
@@ -140,22 +143,23 @@ npm install
 ```
 
 #### 3. 构建前端
+
 ```bash
 cd web && npm install && npm run build
 ```
 
 #### 4. 启动后端服务
+
 ```bash
 # 在项目根目录
 cd .. && npm start
 ```
 
 #### 6. 访问应用
+
 - 前端地址：http://localhost:3000
 - 后台管理：http://localhost:3000/admin
 - 默认管理员账号：admin / 123456
-
-
 
 ### VERCEL部署
 
@@ -167,16 +171,49 @@ cd .. && npm start
 
 #### 3.部署环境设置
 
-- **Build Command: **cd web && npm install && npm run build
-- **Output Directory: **./web/dist
+- **Build Command:** cd web && npm install && npm run build
+- **Output Directory:** ./web/dist
 
 #### 4.环境变量配置(如上)
 
 #### 5.访问应用
 
-- ververl给出的地址:  nav-nine-tau.vercel.app(示例)
+- ververl给出的地址: nav-nine-tau.vercel.app(示例)
 - 后台管理：nav-nine-tau.vercel.app/admin
 - 默认管理员账号：admin / 123456
+
+### CF部署
+
+#### 1.Fork 本仓库
+
+#### 2.测试
+
+```shell
+npm run build
+# 初始化本地 D1 数据库
+npx wrangler d1 execute nav-db --local --file=./migrations/文件.sql
+# 启动
+npx wrangler pages dev web/dist --d1=nav-db=2a5977ca-60c1-4fc6-b2ed-a9e5a964e992
+# 启动本地开发服务器
+```
+
+#### 3.部署此项目到CF
+
+```shell
+# 初始化远程（生产）数据库
+npx wrangler d1 execute nav-db --remote --file=./xxx.sql
+# 创建远程项目
+npx wrangler pages project create nav
+# 设置生产环境密钥
+npx wrangler pages secret put JWT_SECRET --project-name nav
+# 部署 Pages 项目
+npx wrangler pages deploy web/dist --project-name nav
+```
+
+#### 3.部署环境设置
+
+- **Build Command:** cd web && npm install && npm run build
+- **Output Directory:** ./web/dist
 
 ## 🤝 贡献指南
 
@@ -200,4 +237,4 @@ cd .. && npm start
 
 ---
 
-⭐ 如果这个项目对你有帮助，请给它一个星标！ 
+⭐ 如果这个项目对你有帮助，请给它一个星标！

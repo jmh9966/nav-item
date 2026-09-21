@@ -10,12 +10,12 @@ pages_build_output_dir = "web/dist"
 [[d1_databases]]
 binding = "nav_db"
 database_name = "nav-db"
-database_id = "7fbc2cfd-acb0-49bf-9d2c-d6c3c94629e1"
-preview_database_id = "local-db"
+# database_id = "7fbc2cfd-acb0-49bf-9d2c-d6c3c94629e1"
+database_id = "2a5977ca-60c1-4fc6-b2ed-a9e5a964e992"
+preview_database_id = "nav_db"
 
 # 环境变量
 [vars]
 ADMIN_USERNAME = "admin"
-
 # 生产环境密钥 (使用 secrets 管理)
 # wrangler pages secret put JWT_SECRET --env production
