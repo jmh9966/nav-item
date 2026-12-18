@@ -194,7 +194,6 @@ npm run build
 npx wrangler d1 execute nav-db --local --file=./migrations/文件.sql
 # 启动
 npx wrangler pages dev web/dist --d1=nav-db=2a5977ca-60c1-4fc6-b2ed-a9e5a964e992
-# 启动本地开发服务器
 ```
 
 #### 3.部署此项目到CF

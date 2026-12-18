@@ -2,7 +2,7 @@
   "name": "nav-item-backend",
   "version": "1.0.0",
   "scripts": {
-    "dev": "wrangler pages dev",
+    "dev": "npx wrangler pages dev web/dist --d1=nav-db=2a5977ca-60c1-4fc6-b2ed-a9e5a964e992",
     "build": "cd web && npm run build && cd ..",
     "deploy:cf": "npm run build && npx wrangler pages deploy web/dist --project-name=nav --yes",
     "deploy:backend": "wrangler deploy --env production"
